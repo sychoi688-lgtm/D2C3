@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LG Global Price Dashboard — ATA Monitor</title>
+  <meta name="description" content="LG multi-country price comparison dashboard with ATA analysis across KSA, Turkey, Egypt, South Africa">
+  <link rel="stylesheet" href="price_dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- Header -->
+    <header class="dashboard-header" id="dashboardHeader">
+      <div class="header-brand">
+        <div class="logo">LG</div>
+        <div>
+          <h1>Global Price Dashboard</h1>
+          <div class="subtitle">ATA Monitor · 4 Countries · 22 Retailers</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="last-update" id="lastUpdate">Loading...</span>
+        <button id="exportExcelBtn" class="export-btn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Export Excel
+        </button>
+      </div>
+    </header>
+
+    <!-- Country Tabs -->
+    <nav class="country-tabs" id="countryTabs"></nav>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- ATA Distribution Bar -->
+    <section class="ata-bar-container" id="ataBarSection"></section>
+
+    <!-- Filters -->
+    <div class="controls-bar" id="controlsBar">
+      <select class="filter-select" id="dateFilter"><option value="">Loading Dates...</option></select>
+      <select class="filter-select" id="categoryFilter"><option value="">All Categories</option></select>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search model (MPN)...">
+      <button class="toggle-btn" id="priceOnlyToggle">Price Data Only</button>
+      <button class="toggle-btn" id="ataAlertToggle">ATA ≥ 120% Only</button>
+    </div>
+
+    <!-- Price Table -->
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <h3>📊 Price Comparison</h3>
+        <span class="table-count" id="tableCount">0 models</span>
+      </div>
+      <div class="table-scroll" id="tableScroll">
+        <table class="price-table" id="priceTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    
+    <!-- Pagination -->
+    <div id="paginationControls" class="pagination-controls"></div>
+
+    <!-- Charts -->
+    <section class="charts-grid" id="chartsGrid">
+      <div class="chart-card">
+        <h3>📈 ATA Distribution</h3>
+        <canvas id="ataChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>🏪 Retailer Price Comparison (Avg.)</h3>
+        <canvas id="retailerChart"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <script src="price_dashboard.js"></script>
+</body>
+</html>

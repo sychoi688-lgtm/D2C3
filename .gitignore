@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Temporary files & logs
+amazon_html.txt
+noon_html.txt
+test_scraper.py
+*.log
+
+# Excel files generated or uploaded
+*.xlsx
+*.xls
+
+# Database and Browser
+*.db
+chrome_profile*/
