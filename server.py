@@ -7,7 +7,7 @@ import json
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 import data_parser
 
-PORT = 8000
+PORT = int(os.environ.get("PORT", 8000))
 FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "frontend")
 
 # Pre-parse data once at startup
